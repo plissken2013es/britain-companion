@@ -11,7 +11,7 @@ of the game**. The app plays the other side; you play yours with your cards, til
   forward, forward, turn to face south"), with a map of its own: sea and land hex by hex, the letters of the land
   tiles, clouds, balloons, ships, structures and anti-aircraft guns.
 - The 11 scenarios of the scenario book; set them up with your book. With decoys (scenario 9), the app knows in
-  secret which counter is the aircraft. Spanish and English, and more languages are welcome: see
+  secret which counter is the aircraft. Spanish, English and Italian, and more languages are welcome: see
   [Translating the companion](#translating-the-companion).
 
 **Beta (0.1.0-beta).** Play it at https://plissken2013es.github.io/britain-companion/, and tell us what goes wrong: open an
@@ -28,7 +28,7 @@ and go to http://localhost:8062/. No build and no dependencies: plain JavaScript
 
 ## Translating the companion
 
-The companion speaks Spanish and English, and new languages are very welcome. Please open your pull request on this
+The companion speaks Spanish, English and Italian, and new languages are very welcome. Please open your pull request on this
 repository: it is applied to the project it is built from, with you as its author, and comes back in the next release
 (see [CONTRIBUTING.md](CONTRIBUTING.md)). If you would rather work with a spreadsheet than with code, open an issue
 and ask for the translation sheet.
