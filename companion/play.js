@@ -238,17 +238,22 @@ export class CompanionView {
         // each side with how far its objective has got, and the initiative as a dot at the outer edge of the side that
         // holds it (left of the RAF, right of the Luftwaffe); its text shows on hover, or next to it after a tap (61's
         // PR #1, by Albert Gil)
-        const score = SIDES.map((side, seat) => h('span', { class: `score ${side}` },
-            `${seat === this.me ? sideLabel(seat, this.me) : sideName(seat)} · ${(this.sc.win[side] ?? []).map((c) => progressOf(view, seat, c)).join(t('cmp.goal.or'))}`));
         const ini = t('cmp.initiative', { side: sideName(view.initiative) });
         const dot = [
             h('span', { class: `ini-dot ${SIDES[view.initiative]}`, title: ini, role: 'img', 'aria-label': ini, onclick: () => { this.iniText = !this.iniText; this.renderTop(view); } }),
             this.iniText ? h('span', { class: `ini ${SIDES[view.initiative]}` }, ini) : null,
         ].filter(Boolean);
+        // the dot goes with its side's label, so that on a narrow screen they wrap to the next line together
+        const score = SIDES.map((side, seat) => {
+            const label = h('span', { class: `score ${side}` },
+                `${seat === this.me ? sideLabel(seat, this.me) : sideName(seat)} · ${(this.sc.win[side] ?? []).map((c) => progressOf(view, seat, c)).join(t('cmp.goal.or'))}`);
+            if (seat !== view.initiative) return label;
+            return h('span', { class: 'side-group' }, ...(seat === 0 ? [...dot, label] : [label, ...[...dot].reverse()]));
+        });
         this.top.replaceChildren(
             h('strong', {}, `${this.sc.id}. ${scenarioTitle(this.sc)}`),
             h('span', { class: 'muted' }, t('cmp.round', { n: Math.max(1, view.round) })),
-            ...(view.initiative === 0 ? [...dot, ...score] : [...score, ...dot.reverse()]),
+            ...score,
             h('span', { class: 'grow' }),
             h('button', { class: 'extras', onclick: () => this.showCheck() }, t('cmp.menu.check')),
             h('button', { onclick: () => this.undo(), disabled: Boolean(this.busy) || !this.marks.length }, `↶ ${t('cmp.menu.undo')}`),
