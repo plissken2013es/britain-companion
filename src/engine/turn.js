@@ -201,11 +201,12 @@ function* playComms(g, seat, cid) {
     // the card leaves the hand first, so an external seat's hand pool does not count it (Coordinate needs another card)
     moveCard(g, seat, cid, 'hand', 'play');
     const opts = [];
-    const blocked = []; // Bolster with nothing to take, shown greyed with the reason (not an option)
+    const blocked = []; // Bolster with nothing to take and Coordinate, shown greyed with the reason (not options)
     t.actions.forEach((act, i) => {
-        if (act.icon === 'blocked' && out) return;
+        if (act.icon === 'blocked' && out) return void blocked.push({ action: act.type, value: act.value, section: act.section, reason: 'comms' });
         if (available(g, seat, act)) opts.push({ id: `act:${i}`, action: act.type, value: act.value, section: act.section, discord: act.icon === 'discord' && out });
         else if (act.type === 'bolster') blocked.push({ action: act.type, value: act.value, section: act.section, reason: bolsterBlock(p.supply, act) });
+        else if (act.type === 'coordinate') blocked.push({ action: act.type, value: act.value, section: act.section, reason: 'noDiscord' });
     });
     opts.push({ id: 'dark' });
     const answer = yield* choose(g, seat, 'comms', opts, { card: t.key, blocked });

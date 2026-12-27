@@ -316,6 +316,8 @@ export default {
         'cmp.blocked.empty': 'la tua riserva è vuota',
         'cmp.blocked.discord': 'solo Disturbo nella tua riserva',
         'cmp.blocked.section': 'nessuna carta di questa sezione',
+        'cmp.blocked.comms': 'fuori dalla comunicazione',
+        'cmp.blocked.noDiscord': 'nessun Disturbo nella tua mano',
         'cmp.roll.need': 'Hai bisogno di {total} o più su qualsiasi dado',
         'cmp.roll.go': 'Tira!',
         'cmp.roll.title': (p) => (Number(p.n) === 1 ? 'Tira 1 dado' : `Tira ${p.n} dadi`),

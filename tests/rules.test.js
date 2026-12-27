@@ -216,6 +216,7 @@ test('Section Comms: out of comms gives a Discord on Bolster; Coordinate is bloc
     const asked = drive(playerTurn(g, 0), ['play:commsR', (req) => req.options.find((o) => o.action === 'bolster').id, 'take:R1', 'done', 'end']);
     const comms = asked.find((r) => r.kind === 'comms');
     assert.ok(!comms.options.some((o) => o.action === 'coordinate'));
+    assert.deepEqual(comms.blocked.filter((b) => b.action === 'coordinate').map((b) => b.reason), ['comms']); // shown greyed
     assert.ok(comms.options.find((o) => o.action === 'bolster').discord);
     // bolstered R1 + a Discord + (end of turn) the comms card and the Discord left in hand
     assert.equal(p.discard.length - before, 4);
@@ -234,7 +235,7 @@ test('Bolster never offers a Discord (D-22): with only Discord in the supply the
     const comms = asked.find((r) => r.kind === 'comms');
     assert.ok(!comms.options.some((o) => o.action === 'bolster'));
     // the interface is told why, to show it greyed
-    assert.deepEqual(comms.blocked.map((b) => b.reason), ['discord']);
+    assert.deepEqual(comms.blocked.map((b) => [b.action, b.reason]), [['bolster', 'discord'], ['coordinate', 'noDiscord']]);
     assert.equal(bolsterBlock([], { type: 'bolster', value: 3 }), 'empty');
     assert.equal(bolsterBlock([r1], { type: 'bolster', value: 2, section: 'Y' }), 'section');
     assert.equal(bolsterBlock([r1], { type: 'bolster', value: 2, section: 'R' }), null);
