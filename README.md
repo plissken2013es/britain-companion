@@ -14,7 +14,7 @@ of the game**. The app plays the other side; you play yours with your cards, til
   secret which counter is the aircraft. Spanish, English and Italian, and more languages are welcome: see
   [Translating the companion](#translating-the-companion).
 
-**Beta (0.1.0-beta).** Play it at https://plissken2013es.github.io/britain-companion/, and tell us what goes wrong: open an
+**Beta (0.1.1-beta).** Play it at https://plissken2013es.github.io/britain-companion/, and tell us what goes wrong: open an
 [issue](https://github.com/plissken2013es/britain-companion/issues) (with the game code from ☰ → Copy the game code, if you can) or use *Report a bug* in
 the app.
 

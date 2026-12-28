@@ -15,4 +15,4 @@ body:
   - type: input
     attributes:
       label: Version, browser or phone / Versión, navegador o móvil
-      placeholder: 0.1.0-beta, Chrome on Android
+      placeholder: 0.1.1-beta, Chrome on Android
